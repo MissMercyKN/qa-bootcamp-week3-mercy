@@ -16,6 +16,11 @@ This is your starting point for Week 3. Create your own copy with **Use this tem
 
 Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
 
+## Week 3 — Day 12: SQL Data Quality & Python Port
+
+- **`sql/data-quality.sql`**: Contains five SQL integrity queries run against `data/shop.db` (plus an order-total reconciliation stretch query) to detect orphan orders, duplicate customer emails, order items with quantity `< 1`, negative product stock, and orders with no items.
+- **`python_basics/`**: Standalone practice scripts (`dictionaries.py`, `functions.py`, and `conditionals.py`) demonstrating safe dictionary `.get()` lookups, typed functions, and conditional branching in Python.
+- **`src/profile_validator.py`**: Python port of the Week 2 TypeScript `isNotified` profile validator (`is_notified(user)`), safely returning `True` or `False` across user dictionaries with present, nested-missing, or absent `settings` keys without throwing key or type errors.
 ## Set up
 
 Create a virtual environment in the project folder:
