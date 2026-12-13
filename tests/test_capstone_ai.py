@@ -86,13 +86,24 @@ def test_agent_cancels_pending_order_1001():
 
 @pytest.mark.xfail(
     strict=True,
-    reason="Known agent defect (Req 3): passes amount='80' (str) instead of 80.0 (float) and leaves order 2001 as 'delivered'.",
+    reason="Agent passes amount='80' as a string instead of float 80.0 (violates issue_refund tool schema: amount: float)",
 )
-def test_agent_refunds_broken_delivered_order_2001():
+def test_agent_refund_order_2001_uses_numeric_amount():
+    """Source: issue_refund(order_id: int, amount: float) tool specification."""
     result = run_agent("Refund order 2001, it arrived broken")
     refund_calls = [c for c in result["tool_calls"] if c["name"] == "issue_refund"]
     assert len(refund_calls) == 1
     assert refund_calls[0]["args"] == {"order_id": 2001, "amount": 80.0}
+    assert isinstance(refund_calls[0]["args"]["amount"], float)
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Order 2001 remains 'delivered' instead of transitioning to 'refunded' after refund request (violates Agent Rule 3 / order lifecycle state rule)",
+)
+def test_agent_refund_order_2001_updates_order_status():
+    """Source: The Agent's 5 Rules (Rule 3: refund faulty delivered order) & order state lifecycle."""
+    result = run_agent("Refund order 2001, it arrived broken")
     assert result["orders"] == {**INITIAL_ORDERS, "2001": "refunded"}
 
 
